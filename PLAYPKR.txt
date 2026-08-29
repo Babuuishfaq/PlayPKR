@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>PLAYPKR - Mobile & Desktop Gaming Platform in Pakistan</title>
+    <meta name="description" content="Play online games, slots, poker, and aviator on PLAYPKR. Enjoy instant JazzCash and Easypaisa deposits and withdrawals with 24/7 customer support.">
+    <link rel="canonical" href="https://playpkr.com/">
+    
+    <style>
+        :root {
+            --bg-main: #07060A;
+            --bg-card: #12101A;
+            --bg-card-hover: #1A1726;
+            --accent-gold: #FFD700;
+            --accent-gold-hover: #E6C200;
+            --accent-orange: #FFA500;
+            --accent-purple: #8A2BE2;
+            --text-primary: #FFFFFF;
+            --text-secondary: #B3B3C3;
+            --border-color: #221E33;
+            --shadow-gold: rgba(255, 215, 0, 0.25);
+            --shadow-purple: rgba(138, 43, 226, 0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-padding-top: 70px;
+        }
+
+        html, body {
+            background-color: var(--bg-main) !important;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* HEADER & NAVIGATION (Optimized Touch Targets) */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: rgba(7, 6, 10, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .brand-logo {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .brand-logo span {
+            color: var(--accent-gold);
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.6);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Mobile Touch Target Fix: Increased Padding & Min Height */
+        .btn-header {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 9px 14px;
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .btn-header-signup {
+            background: transparent;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+        }
+
+        .btn-header-signup:hover {
+            background: rgba(255, 215, 0, 0.15);
+        }
+
+        .btn-header-download {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            border: 1px solid var(--accent-gold);
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.2);
+        }
+
+        .btn-header-download:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(255, 215, 0, 0.4);
+        }
+
+        /* MAIN CONTAINER */
+        main {
+            width: 100%;
+            margin-top: 65px;
+            background-color: var(--bg-main);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 40px 16px 30px 16px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 20%, rgba(138, 43, 226, 0.25) 0%, var(--bg-main) 85%);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 12px;
+            line-height: 1.25;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FFD700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p.subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin: 0 auto 24px auto;
+            max-width: 720px;
+        }
+
+        .btn-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto 12px auto;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #000;
+            text-decoration: none;
+            padding: 16px 20px;
+            min-height: 48px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            border-radius: 12px;
+            box-shadow: 0px 4px 20px var(--shadow-gold);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0px 8px 28px rgba(255, 215, 0, 0.5);
+        }
+
+        .risk-warning {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        /* FEATURES GRID */
+        .features {
+            max-width: 1100px;
+            margin: 20px auto 35px auto;
+            padding: 0 16px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 16px 12px;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-3px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        /* Semantic Fix: Visual title using div/strong instead of H2 */
+        .card-title {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .card p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* PLAIN TEXT CONTENT SECTIONS */
+        .plain-text-section {
+            max-width: 900px;
+            margin: 0 auto 35px auto;
+            padding: 0 16px;
+        }
+
+        .plain-text-item {
+            margin-bottom: 24px;
+        }
+
+        .plain-text-item h2 {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .plain-text-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* THUMBNAIL SECTION */
+        .thumbnail-section {
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+            padding: 0 16px;
+            text-align: center;
+        }
+
+        .thumbnail-container {
+            display: block;
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 8px 30px var(--shadow-purple);
+            transition: all 0.3s ease;
+            background: var(--bg-card);
+            padding: 8px;
+        }
+
+        .thumbnail-container:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 12px 35px rgba(255, 215, 0, 0.2);
+        }
+
+        .thumbnail-img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* CASINO FEATURES GRID */
+        .casino-features-section {
+            max-width: 1100px;
+            margin: 0 auto 40px auto;
+            padding: 0 16px;
+        }
+
+        .casino-features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .casino-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 16px 12px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .casino-card:hover {
+            border-color: var(--accent-gold);
+            background: var(--bg-card-hover);
+            transform: translateY(-3px);
+        }
+
+        .casino-card-icon {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .casino-card-title {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* FAQ SECTION (2 COLUMN LAYOUT) */
+        .faq-section {
+            max-width: 1100px;
+            margin: 0 auto 50px auto;
+            padding: 0 16px;
+        }
+
+        .faq-title {
+            text-align: center;
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .faq-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            align-items: start;
+        }
+
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.3s ease;
+        }
+
+        .faq-item.active {
+            border-color: var(--accent-gold);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            outline: none;
+            padding: 18px 16px;
+            text-align: left;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            gap: 10px;
+        }
+
+        .faq-icon {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            transition: transform 0.3s ease;
+            line-height: 1;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Dynamic Max Height Bugfix for long answers */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 16px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+            padding: 0 16px 18px 16px;
+        }
+
+        /* REVIEWS SECTION */
+        .reviews-section {
+            max-width: 900px;
+            margin: 0 auto 50px auto;
+            padding: 0 16px;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .reviews-header h2 {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .rating-summary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .stars-gold {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .reviews-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px;
+            transition: border-color 0.3s ease;
+        }
+
+        .review-card:hover {
+            border-color: var(--accent-purple);
+        }
+
+        .review-user-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .user-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .verified-badge {
+            background: rgba(255, 215, 0, 0.12);
+            color: var(--accent-gold);
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 215, 0, 0.25);
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 40px 16px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            background: #050408;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px 24px;
+            margin-bottom: 20px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #FFA500;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .footer-copy {
+            font-size: 0.82rem;
+            color: #727285;
+        }
+
+        /* TABLET & DESKTOP BREAKPOINTS */
+        @media (min-width: 640px) {
+            header {
+                padding: 14px 8%;
+            }
+
+            .brand-logo {
+                font-size: 1.8rem;
+            }
+
+            .header-actions {
+                gap: 12px;
+            }
+
+            .btn-header {
+                font-size: 0.85rem;
+                padding: 10px 20px;
+            }
+
+            main {
+                margin-top: 75px;
+            }
+
+            .hero {
+                padding: 70px 20px 50px 20px;
+            }
+
+            .hero p.subtitle {
+                font-size: 1.05rem;
+            }
+
+            .btn-download {
+                width: auto;
+                padding: 18px 48px;
+                font-size: 1.2rem;
+            }
+
+            .features {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
+                margin-top: 30px;
+            }
+
+            .card {
+                padding: 24px 16px;
+            }
+
+            .card-title {
+                font-size: 1rem;
+            }
+
+            .casino-features-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
+            }
+
+            .casino-card {
+                padding: 22px 16px;
+            }
+
+            .casino-card-title {
+                font-size: 0.95rem;
+            }
+
+            .faq-list {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .reviews-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .reviews-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER SECTION -->
+    <header>
+        <a href="#" class="brand-logo">PLAY<span>PKR</span></a>
+        
+        <div class="header-actions">
+            <!-- Added rel="nofollow noopener" for SEO & Security -->
+            <a href="https://10s.games/?dl=457zp9" target="_blank" rel="nofollow noopener" class="btn-header btn-header-signup">Sign Up Free</a>
+            <a href="https://10s.games/?dl=457zp9" target="_blank" rel="nofollow noopener" class="btn-header btn-header-download">Download App</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <h1>Free Style Gaming Platform 2026</h1>
+            <p class="subtitle">
+PLAYPKR GAME is a popular mobile entertainment app made mainly for people in Pakistan. It is a fun online platform where users can enjoy different types of digital games right on their Android phones. The app is not available on the Google Play Store, so most people download the APK file from the official website or trusted sources. Once installed, registration is quick and needs only a Pakistani mobile number. Users create a simple PIN or password and can start exploring the games within a few minutes.            </p>
+            <a href="https://10s.games/?dl=457zp9" target="_blank" rel="nofollow noopener" class="btn-download">Download PLAYPKR</a>
+            <p class="risk-warning">* PLAYPKR GAME is a simple and smooth mobile app with fun games and quick local payments that many Pakistani users enjoy downloading for easy entertainment..</p>
+        </section>
+
+        <!-- FEATURES GRID -->
+        <section class="features" aria-label="Key Platform Features">
+            <div class="card">
+                <div class="card-icon" aria-hidden="true">🥽</div>
+                <strong class="card-title">Version</strong>
+                <p>1.0.1</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" aria-hidden="true">⚡</div>
+                <strong class="card-title">Fast Withdraw</strong>
+                <p>5-15 Mins</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" aria-hidden="true">💳</div>
+                <strong class="card-title">Local Payments</strong>
+                <p>JazzCash / Easypaisa</p>
+            </div>
+            <div class="card">
+                <div class="card-icon" aria-hidden="true">🎁</div>
+                <strong class="card-title">Daily Bonus</strong>
+                <p>Claim Free Rewards</p>
+            </div>
+        </section>
+
+        <!-- PLAIN TEXT CONTENT SECTION -->
+        <section class="plain-text-section">
+            <div class="plain-text-item">
+                <h2>WHAT IS PLAYPKR?</h2>
+                <p>
+The platform supports local payment methods that Pakistanis already use every day, such as JazzCash and EasyPaisa. This makes adding balance and taking out rewards easy without needing international cards or complicated bank steps. PLAYPKR GAME focuses on smooth performance even on average phones, so it does not slow down or take too much storage space. Many people like it because the interface is clean and beginner-friendly. New users can understand the basic controls quickly without reading long instructions. Daily login rewards and small bonuses also keep the experience fresh. Overall, PLAYPKR GAME works as a convenient place for short gaming sessions during free time, whether at home or while traveling. It has become a common choice among mobile users looking for simple and accessible entertainment options in 2026.                </p>
+            </div>
+
+            <div class="plain-text-item">
+                <h2>WHY PEOPLE LOVE PLAYPKR IN PAKISTAN</h2>
+                <p>
+Pakistani gamers keep coming back to PLAYPKR GAME because it fits their daily habits perfectly. The app works well with the mobile internet speeds and phone models that most people in cities and smaller towns already have. Loading times stay short, and the games do not demand high-end devices. Local payment support is another big reason. Users can move money in and out using JazzCash or EasyPaisa without extra conversion fees or long waiting periods.                </p>
+<p>Many players also like the simple design. Menus are clear, buttons are easy to tap, and the whole experience feels natural for people who prefer Urdu or basic English. Short game rounds suit busy routines. Someone can play for ten or fifteen minutes during a break and still enjoy the session. Daily rewards and free chances encourage regular visits without forcing long playtimes. Referral options let users invite friends and get small extra benefits, which creates a social feel. Over time, the combination of easy access, local payment comfort, and reliable performance has made PLAYPKR GAME a regular part of many mobile users’ entertainment list across Pakistan.</p>           
+</div>
+        </section>
+
+        <!-- THUMBNAIL SECTION (With fetchpriority for LCP Optimization) -->
+        <section class="thumbnail-section">
+            <a href="https://10s.games/?dl=457zp9" target="_blank" rel="nofollow noopener" class="thumbnail-container">
+                <img src="https://cdn.corenexis.com/f/RbgMuP5mpvB.png" alt="PLAYPKR App running on Mobile displaying games interface" class="thumbnail-img" width="800" height="450" loading="lazy" fetchpriority="high">
+            </a>
+        </section>
+
+        <!-- INSTRUCTIONAL SECTION -->
+        <section class="plain-text-section">
+            <div class="plain-text-item">
+                <h2>HOW TO DOWNLOAD AND INSTALL PLAYPKR</h2>
+                <p>
+                    Getting started with PlayPKR on your Android device is quick and straightforward. Click the download button on this page to fetch the official APK file directly to your smartphone. Once downloaded, open your phone's settings and enable "Install from Unknown Sources" under security settings. Tap on the downloaded APK file to complete the installation process, launch the app, and log in or create a new account to start playing instantly.
+                </p>
+            </div>
+
+            <div class="plain-text-item">
+                <h2>HOW TO DEPOSIT AND WITHDRAW MONEY</h2>
+                <p>
+                    PlayPKR offers seamless financial transactions tailored for Pakistani users by supporting local mobile wallets like JazzCash and EasyPaisa. To deposit funds, navigate to the shop or wallet section inside the app, select your preferred payment method, enter the desired amount, and authorize the transaction on your phone. For withdrawals, simply enter your registered account details and requested amount; your funds will be securely transferred to your account within 5 to 15 minutes.
+                </p>
+            </div>
+        </section>
+
+        <!-- CASINO FEATURES GRID -->
+        <section class="casino-features-section" aria-label="Available Game Types">
+            <div class="casino-features-grid">
+                <div class="casino-card">
+                    <div class="casino-card-icon" aria-hidden="true">🎰</div>
+                    <strong class="casino-card-title">High RTP Slots</strong>
+                </div>
+                <div class="casino-card">
+                    <div class="casino-card-icon" aria-hidden="true">🃏</div>
+                    <strong class="casino-card-title">Live Poker Tables</strong>
+                </div>
+                <div class="casino-card">
+                    <div class="casino-card-icon" aria-hidden="true">🎲</div>
+                    <strong class="casino-card-title">Instant Roulette</strong>
+                </div>
+                <div class="casino-card">
+                    <div class="casino-card-icon" aria-hidden="true">🚀</div>
+                    <strong class="casino-card-title">Crash & Aviator</strong>
+                </div>
+                <div class="casino-card">
+                    <div class="casino-card-icon" aria-hidden="true">👑</div>
+                    <strong class="casino-card-title">Real Dealer Casino</strong>
+                </div>
+                <div class="casino-card">
+                    <div class="casino-card-icon" aria-hidden="true">🔥</div>
+                    <strong class="casino-card-title">Huge Jackpots</strong>
+                </div>
+                <div class="casino-card">
+                    <div class="casino-card-icon" aria-hidden="true">🛡️</div>
+                    <strong class="casino-card-title">Fair RNG Play</strong>
+                </div>
+                <div class="casino-card">
+                    <div class="casino-card-icon" aria-hidden="true">💎</div>
+                    <strong class="casino-card-title">VIP Rewards</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL HIGHLIGHTS -->
+        <section class="plain-text-section">
+            <div class="plain-text-item">
+                <h2>FINAL HIGHLIGHTS</h2>
+                <p>
+PLAYPKR GAME stands out for its focus on Pakistani users. It offers a lightweight app that installs fast and runs smoothly on common Android phones. Local payment methods remove the usual barriers that international platforms create. The variety of short games helps people stay interested without feeling bored after a few days. Fast processing of requests builds trust among regular users. Daily bonuses and free chances give extra value for consistent logins. Customer support is available to help with common questions about registration or withdrawals. These practical points make the platform useful for everyday mobile entertainment.                </p>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION (2-ROW / 2-COLUMN GRID) -->
+        <section class="faq-section">
+            <h2 class="faq-title">FREQUENTLY ASKED QUESTIONS (FAQS)</h2>
+            <div class="faq-list">
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
+                        <span>1. PLAYPKR par account kaise banayein?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-ans-1" class="faq-answer">
+                        Aap "Download App" button par click kar ke official link par jayein, app download karein, apna mobile number darj karein aur OTP verification ke baad aapka account instantly create ho jayega.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
+                        <span>2. Kya PLAYPKR Pakistan mein JazzCash aur Easypaisa support karta hai?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-ans-2" class="faq-answer">
+                        Ji haan, PLAYPKR local Pakistani payment methods jaise JazzCash aur Easypaisa ko fully support karta hai for instant deposits aur withdrawals.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
+                        <span>3. Minimum deposit aur withdrawal limit kya hai?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-ans-3" class="faq-answer">
+                        Aap minimum Rs. 100 ya Rs. 200 se deposit start kar sakte hain. Withdrawal request bhi minimum amount limits ke mutabiq asani se process ho jati hai.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+                        <span>4. Withdrawal process hone mein kitna waqt lagta hai?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-ans-4" class="faq-answer">
+                        Aam taur par withdrawals 5 se 15 minutes ke andar aapke JazzCash ya Easypaisa account mein transfer kar diye jate hain.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-5">
+                        <span>5. PLAYPKR par konse casino games available hain?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-ans-5" class="faq-answer">
+                        Aapko Online Slots, Roulette, Blackjack, Live Poker, Ludo, Crash/Aviator, aur Dragon vs Tiger jaise popular casino games milenge.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-6">
+                        <span>6. Kya new players ko Daily Bonus ya Welcome Gift milta hai?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-ans-6" class="faq-answer">
+                        Ji bilkul, new users ko register karte hi Welcome Bonus milta hai, aur daily login par extra rewards aur chips diye jate hain.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-7">
+                        <span>7. Kya PLAYPKR mobile Android aur iOS par chalta hai?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-ans-7" class="faq-answer">
+                        Haan, yeh site Fully Mobile-Responsive hai. Aap kisi bhi Android, iPhone, ya Tablet browser par bina kisi maslay ke smooth play kar sakte hain.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-8">
+                        <span>8. Kya yeh casino games fair aur secure hain?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-ans-8" class="faq-answer">
+                        PLAYPKR certified RNG (Random Number Generator) system use karta hai, jis se sabhi games 100% fair, unbiased, aur secure hote hain.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-9">
+                        <span>9. Agar deposit ya withdrawal mein issue aaye toh kya karein?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-ans-9" class="faq-answer">
+                        Aap game ke andar Live Customer Support ya unke Official WhatsApp support par 24/7 contact karke instant help le sakte hain.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false" aria-controls="faq-ans-10">
+                        <span>10. Kya Is Platform Par Khelne Ke Liye 18+ Hona Zaroori Hai?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div id="faq-ans-10" class="faq-answer">
+                        Ji haan, safety aur responsible gaming policies ke teht sirf 18 saal ya us se zyada umar ke log hi is platform par khel sakte hain.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- REVIEWS SECTION -->
+        <section class="reviews-section">
+            <div class="reviews-header">
+                <h2>PLAYER REVIEWS & RATINGS</h2>
+                <div class="rating-summary">
+                    <span class="stars-gold">★★★★★</span>
+                    <span>4.9 / 5.0 (Based on 12,400+ Pakistani Players)</span>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-user-info">
+                        <span class="user-name">Ali Raza <span class="verified-badge">✔ Verified</span></span>
+                        <span class="stars-gold">★★★★★</span>
+                    </div>
+                    <p class="review-text">PLAYPKR GAME is a smooth and enjoyable mobile app with different fun games and fast local payments that many Pakistani users like for daily entertainment.!</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-user-info">
+                        <span class="user-name">Hamza Khan <span class="verified-badge">✔ Verified</span></span>
+                        <span class="stars-gold">★★★★★</span>
+                    </div>
+                    <p class="review-text">Best casino app in Pakistan. Interface bohot simple hai, mobile par lag nahi hota. Maine pehle din hi welcome bonus se play kiya aur win kiya.</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-user-info">
+                        <span class="user-name">Usman Chaudhry <span class="verified-badge">✔ Verified</span></span>
+                        <span class="stars-gold">★★★★★</span>
+                    </div>
+                    <p class="review-text">Easypaisa deposit instantly update ho jata hai. Live dealer games aur Aviator mera favorite hai. Highly recommended for Pakistani players.</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-user-info">
+                        <span class="user-name">Zubair Malik <span class="verified-badge">✔ Verified</span></span>
+                        <span class="stars-gold">★★★★☆</span>
+                    </div>
+                    <p class="review-text">Customer support team WhatsApp aur live chat par quick response deti hai. Game rules bohot fair aur easy hain.</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-user-info">
+                        <span class="user-name">Bilal Ahmed <span class="verified-badge">✔ Verified</span></span>
+                        <span class="stars-gold">★★★★★</span>
+                    </div>
+                    <p class="review-text">100% trusted platform. Har roz login bonus bhi milta hai aur graphics bohot high quality hain.</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-user-info">
+                        <span class="user-name">Kamran Shah <span class="verified-badge">✔ Verified</span></span>
+                        <span class="stars-gold">★★★★★</span>
+                    </div>
+                    <p class="review-text">Bohat hi zabardast gaming app hai! Deposit and cashout speed super fast hai aur Dragon vs Tiger mera favorite game hai.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <ul class="footer-links">
+            <li><a href="/privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions.html">Terms & Conditions</a></li>
+            <li><a href="/disclaimer.html">Disclaimer</a></li>
+            <li><a href="/responsible-gaming.html">Responsible Gaming</a></li>
+            <li><a href="/contact-us.html">Contact Us</a></li>
+        </ul>
+        <p class="footer-copy">&copy; 2026 PLAYPKR. All rights reserved. 18+ Gaming Platform.</p>
+    </footer>
+
+    <!-- INTERACTIVE ACCORDION SCRIPT (Dynamic Accordion Logic) -->
+    <script>
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const faqItem = button.parentElement;
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                    item.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                });
+
+                if (!isExpanded) {
+                    faqItem.classList.add('active');
+                    button.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
